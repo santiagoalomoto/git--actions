@@ -5,22 +5,27 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-    
 
 jobs:
   build:
-      env:
+    runs-on: ubuntu-latest
+
+    env:
       platform: aws
       region: us-east-1
       account_id: 123456789012
-      runs-on: ubuntu-latest
 
     steps:
       - name: "Mostrar mensaje"
         run: echo "Hola mundo"
 
-        name: "mostrando variables de entorno"
+      - name: "Ejecutar script múltiple"
         run: |
-          echo "esto es el valor de plataforma: ${{ env.platform}}"
-          echo "esto es un a regio: ${{ env.region}}""}}"
-          echo "esto es el valor de account: ${{ env.account_id}}"
+          echo "Add other actions to build,"
+          echo "test, and deploy your project."
+
+      - name: "Mostrando variables de entorno"
+        run: |
+          echo "Esto es el valor de plataforma: ${{ env.platform }}"
+          echo "Esto es la región: ${{ env.region }}"
+          echo "Esto es el valor de account ID: ${{ env.account_id }}"
