@@ -5,23 +5,22 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch:
+    
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+      env:
+      platform: aws
+      region: us-east-1
+      account_id: 123456789012
+      runs-on: ubuntu-latest
 
     steps:
       - name: "Mostrar mensaje"
         run: echo "Hola mundo"
 
-      - name: "Checkout del repositorio"
-        uses: actions/checkout@v4
-
-      - name: "Ejecutar script simple"
-        run: echo "Hello, world!"
-
-      - name: "Ejecutar script múltiple"
+        name: "mostrando variables de entorno"
         run: |
-          echo "Add other actions to build,"
-          echo "test, and deploy your project."
+          echo "esto es el valor de plataforma: ${{ env.platform}}"
+          echo "esto es un a regio: ${{ env.region}}""}}"
+          echo "esto es el valor de account: ${{ env.account_id}}"
